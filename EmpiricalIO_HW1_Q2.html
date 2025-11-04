@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Question 2: Control Function &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'EmpiricalIO_HW1_Q2';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Question 3: Computation Exercise" href="EmpiricalIO_HW1_Q3.html" />
+    <link rel="prev" title="Question 1: Logit Inclusive Value" href="EmpiricalIO_HW1_Q1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="EmpiricalIO_HW1_Q1.html">Question 1: Logit Inclusive Value</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Question 2: Control Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EmpiricalIO_HW1_Q3.html">Question 3: Computation Exercise</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FEmpiricalIO_HW1_Q2.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/EmpiricalIO_HW1_Q2.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Question 2: Control Function</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-introduction-to-the-control-function-method">(a) Introduction to the Control Function Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problems-solved-and-applicable-conditions">Problems Solved and Applicable Conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-method">Implementation Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-1-first-stage">Stage 1 (First Stage)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-2-second-stage-control-function">Stage 2 (Second Stage - Control Function)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretation">Interpretation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-to-traditional-iv-method">Comparison to traditional IV method</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-discussion-of-petrin-and-train-2010">(b) Discussion of Petrin and Train (2010)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-blp-style-model">What is a BLP-style Model?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-authors-arguments">Agreement with Authors’ Arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-points-of-agreement">Key Points of Agreement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-caveats">Limitations and Caveats</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="question-2-control-function">
+<h1>Question 2: Control Function<a class="headerlink" href="#question-2-control-function" title="Link to this heading">#</a></h1>
+<p>This question is open-ended. We will share the answers with the whole class for group discussion. The control function is an important method in econometrics to deal with endogeneity in nonlinear models.</p>
+<ul class="simple">
+<li><p><strong>(a)</strong> Learn the method from econometrics textbooks or other sources and write a brief introduction to it. Your answer should focus on the following: under what conditions could we apply this method to solve what kind of problems? How should we implement this method?</p></li>
+<li><p><strong>(b)</strong> Petrin and Train (2010) claim to have a control function method for a BLP-style model of a market with differentiated products that avoids the computational burden of BLP. Read the paper and discuss whether you agree with their arguments.</p></li>
+</ul>
+<section id="a-introduction-to-the-control-function-method">
+<h2>(a) Introduction to the Control Function Method<a class="headerlink" href="#a-introduction-to-the-control-function-method" title="Link to this heading">#</a></h2>
+<p>The control function (CF) approach is an econometric method used to correct for endogeneity in regression models. Endogeneity arises when an explanatory variable is correlated with the error term, leading to biased and inconsistent parameter estimates.</p>
+<section id="problems-solved-and-applicable-conditions">
+<h3>Problems Solved and Applicable Conditions<a class="headerlink" href="#problems-solved-and-applicable-conditions" title="Link to this heading">#</a></h3>
+<p>The CF method addresses endogeneity in <strong>single-equation models</strong>, particularly in <strong>non-linear models</strong> (e.g., probit, logit, Tobit) where standard IV techniques like 2SLS are inconsistent.</p>
+<p><strong>Key conditions for application:</strong></p>
+<ul class="simple">
+<li><p><strong>Valid Instruments</strong>: Must have at least one instrumental variable <span class="math notranslate nohighlight">\(Z\)</span> satisfying:</p>
+<ol class="arabic simple">
+<li><p><strong>Relevance</strong>: <span class="math notranslate nohighlight">\(Z\)</span> is correlated with endogenous variable <span class="math notranslate nohighlight">\(X\)</span></p></li>
+<li><p><strong>Exogeneity</strong>: <span class="math notranslate nohighlight">\(Z\)</span> is uncorrelated with structural error <span class="math notranslate nohighlight">\(\epsilon\)</span></p></li>
+</ol>
+</li>
+<li><p><strong>Linear Projection</strong>: The endogeneity can be modeled through linear projection</p></li>
+</ul>
+</section>
+<section id="implementation-method">
+<h3>Implementation Method<a class="headerlink" href="#implementation-method" title="Link to this heading">#</a></h3>
+<p>The CF approach is implemented in two stages:</p>
+<section id="stage-1-first-stage">
+<h4>Stage 1 (First Stage)<a class="headerlink" href="#stage-1-first-stage" title="Link to this heading">#</a></h4>
+<p>Regress endogenous variable <span class="math notranslate nohighlight">\(X\)</span> on all exogenous variables (including instruments <span class="math notranslate nohighlight">\(Z\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[X = Z\delta + \nu\]</div>
+<p>Obtain residuals <span class="math notranslate nohighlight">\(\hat{\nu}\)</span>, representing the part of <span class="math notranslate nohighlight">\(X\)</span> correlated with structural error <span class="math notranslate nohighlight">\(\epsilon\)</span>.</p>
+</section>
+<section id="stage-2-second-stage-control-function">
+<h4>Stage 2 (Second Stage - Control Function)<a class="headerlink" href="#stage-2-second-stage-control-function" title="Link to this heading">#</a></h4>
+<p>Estimate main structural model including first-stage residuals as additional regressor:</p>
+<p><strong>For linear models:</strong>
+$<span class="math notranslate nohighlight">\(Y = \beta X + \hat{\nu}\eta + \omega\)</span>$</p>
+<p><strong>For non-linear models (e.g., probit):</strong>
+$<span class="math notranslate nohighlight">\(P(Y=1|X, \hat{\nu}) = F(\beta X + \eta\hat{\nu})\)</span>$</p>
+<p>where <span class="math notranslate nohighlight">\(F(\cdot)\)</span> is the cumulative distribution function.</p>
+</section>
+</section>
+<section id="interpretation">
+<h3>Interpretation<a class="headerlink" href="#interpretation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Coefficient <span class="math notranslate nohighlight">\(\eta\)</span> tests for endogeneity</p></li>
+<li><p>Significant <span class="math notranslate nohighlight">\(\eta\)</span> indicates presence of endogeneity</p></li>
+<li><p>Including <span class="math notranslate nohighlight">\(\hat{\nu}\)</span> “controls for” the part of error term correlated with <span class="math notranslate nohighlight">\(X\)</span></p></li>
+<li><p>Enables consistent estimation of <span class="math notranslate nohighlight">\(\beta\)</span></p></li>
+</ul>
+</section>
+<section id="comparison-to-traditional-iv-method">
+<h3>Comparison to traditional IV method<a class="headerlink" href="#comparison-to-traditional-iv-method" title="Link to this heading">#</a></h3>
+<p><strong>Control function method</strong> seems to be similar to <strong>Instrumental variable method</strong>, so what’s the difference?</p>
+<p>Both methods are built upon the requirement of <strong>valid instrumental variables (Z)</strong> that must satisfy:</p>
+<ol class="arabic simple">
+<li><p><strong>Relevance</strong>: Correlated with the endogenous variable (X).</p></li>
+<li><p><strong>Exogeneity/Exclusion Restriction</strong>: Uncorrelated with the structural error term (ε).</p></li>
+</ol>
+<p><strong>Key Operational Differences</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Feature</p></th>
+<th class="head text-left"><p><strong>Classical Instrumental Variables (2SLS)</strong></p></th>
+<th class="head text-left"><p><strong>Control Function Approach</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Core Mechanic</strong></p></td>
+<td class="text-left"><p><strong>Replacement</strong></p></td>
+<td class="text-left"><p><strong>Control/Purification</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Implementation</strong></p></td>
+<td class="text-left"><p>1. <strong>Predict</strong> the endogenous variable using instruments, obtaining <code class="docutils literal notranslate"><span class="pre">X_hat</span></code>.<br>2. In the second stage, <strong>replace</strong> the original <code class="docutils literal notranslate"><span class="pre">X</span></code> with <code class="docutils literal notranslate"><span class="pre">X_hat</span></code>.</p></td>
+<td class="text-left"><p>1. <strong>Regress</strong> the endogenous variable on the instruments, obtaining the <strong>residuals <code class="docutils literal notranslate"><span class="pre">v_hat</span></code></strong>.<br>2. In the second stage, include <code class="docutils literal notranslate"><span class="pre">v_hat</span></code> as an <strong>additional control variable</strong> alongside the original <code class="docutils literal notranslate"><span class="pre">X</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Typical Application</strong></p></td>
+<td class="text-left"><p>Primarily designed for <strong>linear models</strong>.</p></td>
+<td class="text-left"><p>Specifically designed for <strong>nonlinear models</strong> (e.g., Logit, Probit, Tobit) with endogenous regressors.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Intuition</strong></p></td>
+<td class="text-left"><p>“I only trust the variation in X driven by exogenous instruments. Therefore, I will use only this ‘clean’ part of X for my regression.”</p></td>
+<td class="text-left"><p>“I know a part of X is ‘dirty’ (correlated with the error). Let me first extract and isolate this ‘dirty’ part (the residual) and control for it explicitly. This renders the remaining variation in X ‘clean’.”</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Formula</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">α</span> <span class="pre">+</span> <span class="pre">β</span> <span class="pre">X_hat</span> <span class="pre">+</span> <span class="pre">ε</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">f(X,</span> <span class="pre">v_hat)</span> <span class="pre">+</span> <span class="pre">ε</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="b-discussion-of-petrin-and-train-2010">
+<h2>(b) Discussion of Petrin and Train (2010)<a class="headerlink" href="#b-discussion-of-petrin-and-train-2010" title="Link to this heading">#</a></h2>
+<section id="what-is-a-blp-style-model">
+<h3>What is a BLP-style Model?<a class="headerlink" href="#what-is-a-blp-style-model" title="Link to this heading">#</a></h3>
+<p>The <strong>BLP-style model</strong>, named after its creators <strong>Steven Berry, James Levinsohn, and Ariel Pakes</strong>, refers to the econometric framework they introduced in their seminal 1995 paper “Automobile Prices in Market Equilibrium.” This model is designed to estimate demand and supply in markets with <strong>differentiated products</strong>.</p>
+<p>In simple terms, BLP is a model used to solve the following problem: When a market has many similar but different products (e.g., different car models, smartphones, or insurance plans), how can we accurately estimate consumer sensitivity to price, product characteristics, and other factors?</p>
+<p><strong>1. The Core Problem and Limitations of Traditional Methods</strong></p>
+<p>Before BLP, researchers typically used <strong>Logit models</strong> to estimate demand. However, the simple Logit model has several critical flaws, particularly the <strong>Independence of Irrelevant Alternatives (IIA) property</strong>, which leads to unrealistic substitution patterns. For example, if the price of a luxury car increases, the lost customers would proportionally switch to all other cars (including economy cars), which is clearly counterintuitive.</p>
+<p>While <strong>Nested Logit</strong> or <strong>Mixed Logit</strong> models can mitigate the IIA issue, they still fail to address a more fundamental problem: <strong>price endogeneity</strong>.</p>
+<ul class="simple">
+<li><p><strong>The Price Endogeneity Problem</strong>: Product prices are often correlated with unobserved product characteristics. For instance, a car may be priced higher because it has a superior interior or better brand image (factors that researchers may not observe). If this “unobserved quality” variable is omitted and ends up in the error term, it becomes correlated with price, leading to an <strong>upward bias</strong> in the estimated price coefficient (i.e., underestimating price sensitivity because high prices appear to coincide with high demand).</p></li>
+</ul>
+<p><strong>2. Core Ideas and Mechanics of the BLP Model</strong></p>
+<p>The BLP model addresses both <strong>product differentiation</strong> and <strong>price endogeneity</strong> simultaneously through a structural estimation framework.</p>
+<p>Its core mechanism can be summarized in the following steps:</p>
+<ul class="simple">
+<li><p><strong>a) Rich Consumer Heterogeneity (Demand Side)</strong></p></li>
+</ul>
+<p>BLP assumes that consumer preferences are heterogeneous. The utility function looks like this:</p>
+<div class="math notranslate nohighlight">
+\[u_{ijt} = \alpha_i p_{jt} + \beta_i x_{jt} + \xi_{jt} + \epsilon_{ijt}\]</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(j\)</span> denotes a product, <span class="math notranslate nohighlight">\(t\)</span> denotes a market.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_{jt}\)</span> is the price.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x_{jt}\)</span> are <strong>observed product characteristics</strong> (e.g., engine size, screen size).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\xi_{jt}\)</span> represents <strong>unobserved product characteristics</strong> (e.g., brand prestige, aesthetics). This is the source of endogeneity.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\epsilon_{ijt}\)</span> is the random error term.</p></li>
+</ul>
+<p><strong>The Key Point</strong>: The parameters <span class="math notranslate nohighlight">\(\alpha_i\)</span> (price sensitivity) and <span class="math notranslate nohighlight">\(\beta_i\)</span> (preference for characteristics) are <strong>randomly distributed</strong> across consumers, typically following a specified distribution (e.g., normal). This allows the model to generate highly flexible substitution patterns: if a BMW’s price increases, consumers are more likely to switch to a Mercedes than to a Honda, because consumers who prefer BMWs likely have similar preferences for the luxury characteristics of Mercedes.</p>
+<ul class="simple">
+<li><p><strong>b) Market Share Aggregation and the “Contraction Mapping”</strong></p></li>
+</ul>
+<p>Given the model parameters and all product characteristics (including the unobserved <span class="math notranslate nohighlight">\(\xi_{jt}\)</span>), one can theoretically compute the <strong>predicted market share</strong> <span class="math notranslate nohighlight">\(s_{jt}\)</span> for each product <span class="math notranslate nohighlight">\(j\)</span> in market <span class="math notranslate nohighlight">\(t\)</span>.</p>
+<p>The core innovation of BLP lies in its <strong>reverse logic</strong>: In the data, we <strong>observe the actual market shares</strong> <span class="math notranslate nohighlight">\(S_{jt}\)</span>. Therefore, for a given set of parameters, there exists a unique vector of <span class="math notranslate nohighlight">\(\xi_{jt}\)</span> that makes the model’s <strong>predicted market shares</strong> exactly equal the <strong>observed market shares</strong>.</p>
+<p>Finding this <span class="math notranslate nohighlight">\(\xi_{jt}\)</span> is achieved through a numerical algorithm called <strong>contraction mapping</strong>. This is an inner-loop computation.</p>
+<ul class="simple">
+<li><p><strong>c) Addressing Endogeneity (Supply Side and Instrumental Variables)</strong></p></li>
+</ul>
+<p>Now we have <span class="math notranslate nohighlight">\(\xi_{jt}\)</span>. The next step is to solve the endogeneity problem. The logic is: since <span class="math notranslate nohighlight">\(\xi_{jt}\)</span> represents unobserved quality, it must be correlated with price <span class="math notranslate nohighlight">\(p_{jt}\)</span> (firms set higher prices for higher quality).</p>
+<p>BLP employs the <strong>Method of Instrumental Variables (IV)</strong>. They construct instruments inspired by the <strong>supply side</strong>:</p>
+<ul class="simple">
+<li><p><strong>Basic Idea</strong>: A product’s price is influenced not only by its own characteristics but also by the <strong>characteristics of competing products</strong>. This is because, in oligopolistic competition, firms set prices strategically considering their rivals.</p></li>
+<li><p><strong>Instrumental Variables</strong>: Thus, valid instruments include:</p>
+<ol class="arabic simple">
+<li><p>The product’s own <strong>exogenous characteristics</strong> (e.g., its engine size).</p></li>
+<li><p><strong>The same exogenous characteristics of rival products</strong> (e.g., the average engine size of competing car models). These variables are correlated with price (as they influence the competitive landscape and pricing decisions) but are uncorrelated with the unobserved quality <span class="math notranslate nohighlight">\(\xi_{jt}\)</span> (assuming a rival’s characteristics don’t directly affect your perception of this product’s quality).</p></li>
+</ol>
+</li>
+</ul>
+<p>In the “outer loop,” the model searches for a set of demand parameters that make the unobserved characteristics <span class="math notranslate nohighlight">\(\xi_{jt}\)</span> <strong>uncorrelated</strong> with the pre-selected instruments (i.e., satisfying the moment conditions).</p>
+<p><strong>3. Why is BLP So Powerful and Influential?</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Realism</strong>: It successfully captures the complex consumer behavior and strategic firm pricing found in real-world markets.</p></li>
+<li><p><strong>Solves Endogeneity</strong>: It provides a rigorous solution to the thorny problem of price endogeneity.</p></li>
+<li><p><strong>Enables Counterfactual Analysis</strong>: Once the model is estimated, it can be used for powerful policy simulations, such as:</p>
+<ul class="simple">
+<li><p><strong>Merger Simulation</strong>: How would prices change if two firms merged?</p></li>
+<li><p><strong>New Product Introduction</strong>: How would the market react to the launch of a new product?</p></li>
+<li><p><strong>Policy Evaluation</strong>: What would be the impact of a gasoline tax on car demand?</p></li>
+</ul>
+</li>
+</ol>
+<p><strong>4. The Main Challenge of BLP</strong></p>
+<p>As highlighted by Petrin and Train, the primary challenge of the BLP model is its <strong>high computational burden</strong>.</p>
+<ul class="simple">
+<li><p>The inner loop of “contraction mapping” requires iterative computation until convergence.</p></li>
+<li><p>The outer loop requires searching over a high-dimensional parameter space to optimize the moment conditions.</p></li>
+<li><p>The entire process is time-consuming and sensitive to initial values and the implementation of numerical algorithms.</p></li>
+</ul>
+<p><strong>Summary</strong></p>
+<p>A <strong>BLP-style model</strong> is a structural econometric model that estimates demand in differentiated product markets by:</p>
+<ol class="arabic simple">
+<li><p>Introducing <strong>rich consumer heterogeneity</strong> to generate realistic substitution patterns.</p></li>
+<li><p>Using a <strong>contraction mapping</strong> to match the model’s predicted market shares to the observed market shares, thereby backing out the unobserved product characteristics.</p></li>
+<li><p>Employing <strong>instrumental variables</strong> derived from the <strong>supply side</strong> (e.g., characteristics of rival products) to solve the price endogeneity problem.</p></li>
+</ol>
+<p>It is a gold standard in empirical analysis in Industrial Organization, Marketing, and Trade. However, its computational burden has spurred the development of alternative methods like the <strong>control function approach</strong> to balance accuracy and computational feasibility in certain contexts.</p>
+</section>
+<section id="agreement-with-authors-arguments">
+<h3>Agreement with Authors’ Arguments<a class="headerlink" href="#agreement-with-authors-arguments" title="Link to this heading">#</a></h3>
+<p>I agree with Petrin and Train that their control function method provides a <strong>computationally efficient and flexible alternative</strong> to BLP for addressing price endogeneity in differentiated product markets.</p>
+</section>
+<section id="key-points-of-agreement">
+<h3>Key Points of Agreement<a class="headerlink" href="#key-points-of-agreement" title="Link to this heading">#</a></h3>
+<p><strong>1. Addresses BLP Computational Burden</strong></p>
+<ul class="simple">
+<li><p>BLP requires nested fixed-point algorithm with:</p>
+<ul>
+<li><p>Inner loop: Contraction mapping for market share matching</p></li>
+<li><p>Outer loop: Parameter search for moment conditions</p></li>
+</ul>
+</li>
+<li><p>This process is computationally intensive and sensitive to implementation</p></li>
+</ul>
+<p><strong>2. Simpler CF Implementation</strong>
+Petrin-Train method uses three-step approach:</p>
+<ol class="arabic simple">
+<li><p><strong>Step 1</strong>: Estimate logit/mixed logit model (ignoring endogeneity)</p></li>
+<li><p><strong>Step 2</strong>: Regress prices on instruments → obtain residuals <span class="math notranslate nohighlight">\(\hat{\nu}_j\)</span></p></li>
+<li><p><strong>Step 3</strong>: Re-estimate demand model including <span class="math notranslate nohighlight">\(\hat{\nu}_j\)</span> as control function</p></li>
+</ol>
+<p><strong>3. Advantages Demonstrated</strong></p>
+<ul class="simple">
+<li><p><strong>Computational simplicity</strong>: Replaces NFXP with standard regressions</p></li>
+<li><p><strong>Accessibility</strong>: Uses widely available statistical software</p></li>
+<li><p><strong>Robust performance</strong>: Monte Carlo simulations show results comparable to BLP</p></li>
+<li><p><strong>Intuitive testing</strong>: Direct test for endogeneity via <span class="math notranslate nohighlight">\(\hat{\nu}_j\)</span> significance</p></li>
+</ul>
+</section>
+<section id="limitations-and-caveats">
+<h3>Limitations and Caveats<a class="headerlink" href="#limitations-and-caveats" title="Link to this heading">#</a></h3>
+<p>While effective, the method has limitations:</p>
+<ul class="simple">
+<li><p><strong>Instrument dependence</strong>: Performance relies heavily on strong, valid instruments</p></li>
+<li><p><strong>Efficiency considerations</strong>: BLP may be more efficient if model is correctly specified</p></li>
+<li><p><strong>Supply-side analysis</strong>: BLP may be preferable for marginal cost recovery and supply-side equilibrium analysis</p></li>
+</ul>
+</section>
+<section id="conclusion">
+<h3>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h3>
+<p>Petrin and Train’s control function method successfully <strong>avoids the computational complexity</strong> of BLP while providing consistent parameter estimates. It serves as a <strong>practical alternative</strong> for researchers prioritizing:</p>
+<ul class="simple">
+<li><p>Computational efficiency</p></li>
+<li><p>Implementation simplicity</p></li>
+<li><p>Model transparency</p></li>
+<li><p>Consistent demand parameter estimation</p></li>
+</ul>
+<p>While not a complete replacement for BLP in all scenarios, it represents a valuable contribution for applied econometric work where computational constraints are a primary concern.</p>
+<p>From the result above, we find that:</p>
+<ul class="simple">
+<li><p>When there is a 10 dollar decrease in the price of all plans, there is <strong>3.2647 percentage point decrease</strong> in participation.</p></li>
+<li><p>When there is a 1% premium increase for the Bronze plan, it leads to a <strong>1.4743% decrease</strong> in Bronze enrollment.</p></li>
+<li><p>When all plan prices decrease by $10, the consumer surplus will <strong>increase 3.3185 dollar per person</strong>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "jupyter_matlab_kernel"
+        },
+        kernelOptions: {
+            name: "jupyter_matlab_kernel",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'jupyter_matlab_kernel'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="EmpiricalIO_HW1_Q1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Question 1: Logit Inclusive Value</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="EmpiricalIO_HW1_Q3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Question 3: Computation Exercise</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-introduction-to-the-control-function-method">(a) Introduction to the Control Function Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problems-solved-and-applicable-conditions">Problems Solved and Applicable Conditions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-method">Implementation Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-1-first-stage">Stage 1 (First Stage)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-2-second-stage-control-function">Stage 2 (Second Stage - Control Function)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretation">Interpretation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-to-traditional-iv-method">Comparison to traditional IV method</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-discussion-of-petrin-and-train-2010">(b) Discussion of Petrin and Train (2010)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-blp-style-model">What is a BLP-style Model?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agreement-with-authors-arguments">Agreement with Authors’ Arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-points-of-agreement">Key Points of Agreement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-caveats">Limitations and Caveats</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
